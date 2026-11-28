@@ -35,7 +35,7 @@ spec:
           tvheadend:
             image:
               repository: registry.skysolutions.fi/library/tvheadend
-              tag: 4.3.10789@sha256:e44570c80396f67f1efee3d153c86ffa2007566121ebd7320fe8fb2bc5bbb2b6
+              tag: 4.3.10856@sha256:8b87a434150f5d344f11f0ea01e7477c56609fe3de2470164113decc2ff55dd1
             command: "/entrypoint.sh"
             args: ["--noacl"]
             env:
