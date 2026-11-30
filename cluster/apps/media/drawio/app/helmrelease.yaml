@@ -41,7 +41,7 @@ spec:
           drawio:
             image:
               repository: jgraph/drawio
-              tag: 32.7.7@sha256:9911eb718f41ad68bd5f348f1c8ae4c54e032580d12b1c0a6bb65982f4e04576
+              tag: 32.7.7@sha256:3c51b7d67bee765f21838cf5c43444cb7a9a06a5b461f5309d77be653ab165b9
             env:
               TZ: ${TZ}
               DRAWIO_SELF_CONTAINED: "1"
