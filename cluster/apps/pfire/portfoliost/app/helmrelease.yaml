@@ -50,7 +50,7 @@ spec:
           app:
             image:
               repository: ghcr.io/marx-org/portfoliost
-              tag: v1.0.552
+              tag: v1.0.555
             env:
               OIDC_ISSUER_URL: "https://pocket-id.${SECRET_DOMAIN}"
               OIDC_CLIENT_ID: "${PORTFOLIOST_OIDC_CLIENT_ID}"
@@ -186,6 +186,10 @@ spec:
                   name: portfoliost-wallets
                   port: 3000
               - path: /api/positions
+                service:
+                  name: portfoliost-wallets
+                  port: 3000
+              - path: /api/watchlists
                 service:
                   name: portfoliost-wallets
                   port: 3000
