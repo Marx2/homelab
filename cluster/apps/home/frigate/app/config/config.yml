@@ -80,6 +80,14 @@ go2rtc:
       - rtsp://192.168.1.28/ch0_0.h264
     cam-01-sub:
       - rtsp://192.168.1.28/ch0_1.h264
+    imou_obrotowa_main:
+      - rtsp://admin:alabama1234@192.168.1.50:554/cam/realmonitor?channel=1&subtype=0
+    imou_obrotowa_sub:
+      - rtsp://admin:alabama1234@192.168.1.50:554/cam/realmonitor?channel=1&subtype=1
+    imou_stala_main:
+      - rtsp://admin:alabama1234@192.168.1.50:554/cam/realmonitor?channel=2&subtype=0
+    imou_stala_sub:
+      - rtsp://admin:alabama1234@192.168.1.50:554/cam/realmonitor?channel=2&subtype=1
 
 cameras:
   cam-01:
@@ -108,3 +116,37 @@ cameras:
         - sheep
         - cow
         - bear
+  imou_obrotowa:
+    enabled: true
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/imou_obrotowa_main
+          roles:
+            - record
+        - path: rtsp://127.0.0.1:8554/imou_obrotowa_sub
+          roles:
+            - detect
+    detect:
+      enabled: false
+    record:
+      enabled: false
+    onvif:
+      host: 192.168.1.50
+      port: 80
+      user: admin
+      password: alabama1234
+
+  imou_stala:
+    enabled: true
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/imou_stala_main
+          roles:
+            - record
+        - path: rtsp://127.0.0.1:8554/imou_stala_sub
+          roles:
+            - detect
+    detect:
+      enabled: false
+    record:
+      enabled: false
