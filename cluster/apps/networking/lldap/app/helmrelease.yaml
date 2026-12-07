@@ -36,7 +36,7 @@ spec:
           app:
             image:
               repository: ghcr.io/lldap/lldap
-              tag: v0.6.3
+              tag: v0.6.4
             env:
               TZ: ${TZ}
               LLDAP_HTTP_URL: https://lldap.${SECRET_DOMAIN}
