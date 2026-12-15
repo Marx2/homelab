@@ -41,7 +41,7 @@ spec:
           app:
             image:
               repository: ghcr.io/marx-org/openst
-              tag: v1.1.67
+              tag: v1.1.68
             env:
               TZ: "${TZ}"
               # §73.4 — the heap trace that makes the measurement possible.
@@ -134,7 +134,7 @@ spec:
           app:
             image:
               repository: ghcr.io/marx-org/openst
-              tag: v1.1.67
+              tag: v1.1.68
             command: ["python", "-m", "src.importers.cpi", "--mode", "incremental"]
             env:
               TZ: "${TZ}"
@@ -164,7 +164,7 @@ spec:
           app:
             image:
               repository: ghcr.io/marx-org/openst
-              tag: v1.1.67
+              tag: v1.1.68
             command: ["python", "-m", "src.importers.bond_series", "--mode", "incremental"]
             env:
               TZ: "${TZ}"
@@ -180,11 +180,15 @@ spec:
                 memory: 64Mi
               limits:
                 memory: 256Mi
-      # Monthly full re-enumeration (D79 22): re-scrapes the whole /listy-emisyjne/
-      # catalogue (~449 pages, ~11 min) as the self-healing backstop for anything
-      # the daily pass missed (e.g. an outage over a full sale window). Runs on the
-      # 3rd, after the 1st-of-month sale is published. ON CONFLICT DO NOTHING, so a
-      # missed run converges on the next one.
+      # Monthly backstop (D79 22, reworked for the 2026-12 site rebuild, openst#37):
+      # re-imports the eight active series pages and enumerates the full emission
+      # catalogue (~730 emissions) from the site's table filter-options JSON API,
+      # then diffs it against bond_series. Since the rebuild the site no longer
+      # publishes parameters for historical emissions, so a recently-missed emission
+      # (issued within 180 days) is reported per-emission at WARNING for a manual
+      # PDF backfill; older catalogue gaps are counted in the summary only. Runs on
+      # the 3rd, after the 1st-of-month sale is published. ON CONFLICT DO NOTHING,
+      # so a missed run converges on the next one.
       bond-archive:
         type: cronjob
         cronjob:
@@ -194,7 +198,7 @@ spec:
           app:
             image:
               repository: ghcr.io/marx-org/openst
-              tag: v1.1.67
+              tag: v1.1.68
             command: ["python", "-m", "src.importers.bond_series", "--mode", "archive"]
             env:
               TZ: "${TZ}"
@@ -225,7 +229,7 @@ spec:
           app:
             image:
               repository: ghcr.io/marx-org/openst
-              tag: v1.1.67
+              tag: v1.1.68
             command: ["python", "-m", "src.importers.cpi", "--mode", "full"]
             env:
               TZ: "${TZ}"
