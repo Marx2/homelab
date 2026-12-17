@@ -34,8 +34,6 @@ spec:
         retention: 168h
         retentionSize: 40GiB
         walCompression: true
-        nodeSelector:
-          kubernetes.io/hostname: indyk
         resources:
           requests:
             cpu: 500m
@@ -90,12 +88,8 @@ spec:
               severity: info
       alertmanagerSpec:
         replicas: 1
-        nodeSelector:
-          kubernetes.io/hostname: indyk
     grafana:
       enabled: true
-      nodeSelector:
-        kubernetes.io/hostname: indyk
       defaultDashboardsTimezone: Europe/Warsaw
       grafana.ini:
         auth.basic:
@@ -131,8 +125,6 @@ spec:
       nodeSelector:
         kubernetes.io/hostname: kura
     prometheusOperator:
-      nodeSelector:
-        kubernetes.io/hostname: indyk
     serviceMonitor:
       scrapeTimeout: 60s
     kubeControllerManager:
