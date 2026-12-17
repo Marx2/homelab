@@ -37,7 +37,7 @@ spec:
           app:
             image:
               repository: docker.io/phpmyadmin
-              tag: 5.2.3-apache@sha256:fdc649bd0f1aeef696807e6fe26fb727ccb82aea8505cf2740719b0132ab4fcd
+              tag: 5.2.3-apache@sha256:c2f2c4b0244ad5e0dcbf2998069259c1367c5e547ff873e22f9010031de9b72f
             env:
               PMA_ARBITRARY: 1
             resources:
