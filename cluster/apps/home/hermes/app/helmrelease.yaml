@@ -46,7 +46,7 @@ spec:
           app:
             image:
               repository: nousresearch/hermes-agent
-              tag: main@sha256:12753ef628437ecb4ddf653164d82fc7732d7be77db8aa55d887489ad9082ef8
+              tag: main@sha256:bf0ba24c53e1ea6d1d540566501f440c31887f2d627ae56de09326d8d6e2c7b9
             securityContext:
               allowPrivilegeEscalation: true
               capabilities:
