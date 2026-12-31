@@ -8,7 +8,7 @@ resources:
   - ddns-job
   - k8s_gateway
   - oauth2-proxy/ks.yaml
-  - dex
+  - dex/ks.yaml
   - authelia/ks.yaml
   - authelia-oidc-operator/ks.yaml
   - lldap/ks.yaml

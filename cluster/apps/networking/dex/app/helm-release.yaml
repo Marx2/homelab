@@ -30,6 +30,13 @@ spec:
     timeout: 10m
     cleanupOnFail: true
     recreate: true
+  valuesFrom:
+    - kind: Secret
+      name: dex-oidc-credentials
+      valuesKey: client_secret
+      targetPath: 'config.connectors[1].config.clientSecret'
+      literal: true
+      optional: false
   values:
     image:
       repository: dexidp/dex
@@ -90,6 +97,13 @@ spec:
             # https://dexidp.io/docs/connectors/github/
             orgs:
               - name: marx-org
+        - type: oidc
+          id: pocket-id
+          name: Pocket ID
+          config:
+            issuer: https://pocket-id.${SECRET_DOMAIN}
+            clientID: dex
+            redirectURI: https://dex.${SECRET_DOMAIN}/callback
 #        - type: oidc
 #          id: google
 #          name: Google

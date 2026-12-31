@@ -8,3 +8,4 @@ resources:
   - ldap-sync-cronjob.yaml
   - helmrelease.yaml
   - portfoliost-oidc-client.yaml
+  - dex-oidc-client.yaml
