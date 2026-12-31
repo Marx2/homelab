@@ -17,6 +17,7 @@ resources:
   - mail/ks.yaml
   - privatebin/ks.yaml
   - pictshare/ks.yaml
+  - socks5-proxy/ks.yaml
   - keda/ks.yaml
   - keda-http/ks.yaml
   - weave-gitops/ks.yaml
