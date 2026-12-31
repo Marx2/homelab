@@ -48,7 +48,7 @@ spec:
           app:
             image:
               repository: ghcr.io/firecrawl/firecrawl
-              tag: 2.11@sha256:7964778349e1bed294b20ec9388935e1b4c5b257ba55354fe919676333b87be5
+              tag: 2.11@sha256:543d0009e21d2f888478ed6e9e97381c147c6194b4c58b29538a75f34490beaa
             command: ["node", "--max-old-space-size=6144", "dist/src/index.js"]
             env:
               FLY_PROCESS_GROUP: app
@@ -112,7 +112,7 @@ spec:
           app:
             image:
               repository: ghcr.io/firecrawl/firecrawl
-              tag: 2.11@sha256:7964778349e1bed294b20ec9388935e1b4c5b257ba55354fe919676333b87be5
+              tag: 2.11@sha256:543d0009e21d2f888478ed6e9e97381c147c6194b4c58b29538a75f34490beaa
             command: ["node", "--max-old-space-size=3072", "dist/src/services/queue-worker.js"]
             env:
               FLY_PROCESS_GROUP: worker
@@ -170,7 +170,7 @@ spec:
           app:
             image:
               repository: ghcr.io/firecrawl/firecrawl
-              tag: 2.11@sha256:7964778349e1bed294b20ec9388935e1b4c5b257ba55354fe919676333b87be5
+              tag: 2.11@sha256:543d0009e21d2f888478ed6e9e97381c147c6194b4c58b29538a75f34490beaa
             command: ["node", "--max-old-space-size=3072", "dist/src/services/worker/nuq-worker.js"]
             env:
               FLY_PROCESS_GROUP: nuq
